@@ -3,6 +3,15 @@
 <title>Lo Que Nadie Te Contó</title><link rel="stylesheet" href="style.css"></head>
 <body>
 <h1>Lo Que Nadie Te Contó</h1>
+<div id="tt" style="display:none;border:3px solid #fe2c55;padding:16px;margin:16px 0;border-radius:12px">
+<p><b>Código de TikTok:</b> cópialo entero y pégaselo a Claude.</p>
+<textarea id="ttcode" readonly style="width:100%;height:90px;font-size:16px"></textarea>
+<button onclick="navigator.clipboard.writeText(document.getElementById('ttcode').value);this.textContent='¡Copiado!'" style="font-size:18px;padding:8px 16px">Copiar código</button>
+</div>
+<script>
+const q=new URLSearchParams(location.search);
+if(q.get('code')){document.getElementById('tt').style.display='block';document.getElementById('ttcode').value=q.get('code');}
+</script>
 <p>Canal de YouTube de divulgación: cada día, un dato sorprendente explicado de forma fácil.</p>
 <p><a href="https://www.youtube.com/@LoQu3NadieTeConto">Ver el canal en YouTube</a></p>
 <p>Esta web también describe la herramienta privada que usamos para publicar nuestros propios vídeos y responder a los comentarios de nuestro canal mediante la API de YouTube.</p>
